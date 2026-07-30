@@ -57,6 +57,7 @@
     letter-spacing: 0.01em;
     color: var(--ink);
     text-decoration: none;
+    cursor: pointer;
   }
   .nav-links {
     display: flex;
@@ -71,8 +72,10 @@
     color: var(--muted);
     text-decoration: none;
     transition: color 0.2s;
+    cursor: pointer;
   }
   .nav-links a:hover { color: var(--accent); }
+  .nav-links a.active { color: var(--accent); }
 
   /* ── LAYOUT ── */
   .container {
@@ -84,6 +87,10 @@
   section {
     padding: 5rem 0;
     border-top: 1px solid var(--rule);
+    display: none;
+  }
+  section.active {
+    display: block;
   }
   section:first-of-type { border-top: none; }
 
@@ -489,6 +496,25 @@
     font-weight: 600;
   }
 
+  /* ── SOCIAL LINKS ── */
+  .social-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .social-link:hover { color: var(--ink); }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     .hero-grid,
@@ -514,19 +540,19 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#hero" class="nav-name">Satadru Bhattacharyya</a>
+    <a class="nav-name" onclick="showSection('hero')">Satadru Bhattacharyya</a>
     <ul class="nav-links">
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#education">CV</a></li>
+      <li><a onclick="showSection('research')">Research</a></li>
+      <li><a onclick="showSection('publications')">Publications</a></li>
+      <li><a onclick="showSection('teaching')">Teaching</a></li>
+      <li><a onclick="showSection('education')">CV</a></li>
       <li><a href="mailto:satadru.bhattacharyya@uconn.edu">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <!-- HERO -->
-<section id="hero">
+<section id="hero" class="active">
   <div class="container">
     <div class="hero-grid">
       <div>
@@ -539,6 +565,11 @@
           <a href="mailto:satadru.bhattacharyya@uconn.edu">satadru.bhattacharyya@uconn.edu</a>
           <a href="#">MAN 305, Manchester Hall, 344 Mansfield Rd, Unit 1068</a>
           <a href="#">Storrs, Connecticut 06269-1068, University of Connecticut</a>
+        </div>
+        <div class="social-links">
+          <a href="https://scholar.google.com/citations?user=XlJJnDUAAAAJ&hl=en" target="_blank" class="social-link">Google Scholar</a>
+          <a href="https://www.academia.edu" target="_blank" class="social-link">Academia.edu</a>
+          <a href="https://www.researchgate.net" target="_blank" class="social-link">ResearchGate</a>
         </div>
       </div>
       <div>
@@ -624,108 +655,6 @@
           <p class="pub-venue"><em>Analyst Centre</em>, August 11.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRESENTATIONS -->
-<section id="presentations">
-  <div class="container">
-    <div class="section-label"><span>Conference Presentations</span></div>
-    <div class="pres-list">
-
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">European Society of Health and Medical Sociology Conference</p>
-          <p class="pres-venue">Hamburg, Germany (in person) — Upcoming</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">Slovenian Social Science Conference</p>
-          <p class="pres-venue">Ljubljana, Slovenia (virtual) — Upcoming</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">Roundtable Presider, Environmental Sociology</p>
-          <p class="pres-venue">American Sociological Association Annual Conference, New York City, NY</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">"Who Reports Good Health in India: A Study of Caste, Gender, and Health Outcomes."</p>
-          <p class="pres-venue">Eastern Sociological Society Conference, Washington, DC</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">"Lessons in Loyalty: Rescripting India's National Identity Through Curriculum."</p>
-          <p class="pres-venue">Global Futures of Higher Education Conference, Schnitzer School, University of Oregon, Eugene, OR</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year upcoming">2026</div>
-        <div>
-          <p class="pres-title">Participant, Women and Gender Studies Caucus</p>
-          <p class="pres-venue">Northeast Modern Languages Association Annual Conference, Pittsburgh, PA</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2025</div>
-        <div>
-          <p class="pres-title">"Seeds of Change: South Asian Ecology and Vandana Shiva's Legacy."</p>
-          <p class="pres-venue">International Sociological Association Conference, Rabat, Morocco</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2025</div>
-        <div>
-          <p class="pres-title">"Students, Teachers, and Everything In-Between: Reflecting and Reimagining the Role of Teaching Assistants in the Sociology Classroom."</p>
-          <p class="pres-venue">Eastern Sociological Society Conference, Boston, MA</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2025</div>
-        <div>
-          <p class="pres-title">Panel Presider, Environmental Sociology; presented on South Asian Ecology and Vandana Shiva's work</p>
-          <p class="pres-venue">Eastern Sociological Society Annual Conference, Boston, MA</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2021</div>
-        <div>
-          <p class="pres-title">"Migration in South Asia: A Political and Economic Dilemma."</p>
-          <p class="pres-venue">International Political Science Congress, Lisbon (virtual). International Political Science Association</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2021</div>
-        <div>
-          <p class="pres-title">"Environmental Refugees and Environmental Migration in South Asia: A New Perspective."</p>
-          <p class="pres-venue">Southeastern World History Association Conference (virtual)</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2019</div>
-        <div>
-          <p class="pres-title">"Migration in South Asia: An Economic Dilemma?"</p>
-          <p class="pres-venue">South Asian Economics Students Meet, Colombo, Sri Lanka. University of Colombo / World Bank</p>
-        </div>
-      </div>
-      <div class="pres-item">
-        <div class="pres-year">2018</div>
-        <div>
-          <p class="pres-title">"Goods and Services Tax and Its Impact on the Indian Economy."</p>
-          <p class="pres-venue">Arthatantra: The Presidency University Economics Summit, Kolkata, India</p>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -857,13 +786,8 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- AWARDS & SERVICE -->
-<section id="awards">
-  <div class="container">
-    <div class="section-label"><span>Awards &amp; Service</span></div>
+    <div class="section-label" style="margin-top: 4rem;"><span>Awards &amp; Service</span></div>
     <div class="two-col">
       <div class="col-block">
         <h3>Grants, Fellowships &amp; Awards</h3>
@@ -890,6 +814,13 @@
             </div>
           </div>
           <div class="entry-item">
+            <div class="entry-year">2026</div>
+            <div>
+              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+              <div class="entry-amount">$250</div>
+            </div>
+          </div>
+          <div class="entry-item">
             <div class="entry-year">2025</div>
             <div>
               <div class="entry-text">Graduate Student Emergency Fellowship, UConn Graduate School</div>
@@ -910,10 +841,17 @@
             </div>
           </div>
           <div class="entry-item">
-            <div class="entry-year">2024–25</div>
+            <div class="entry-year">2025</div>
             <div>
               <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
-              <div class="entry-amount">$250 each</div>
+              <div class="entry-amount">$250</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2024</div>
+            <div>
+              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+              <div class="entry-amount">$250</div>
             </div>
           </div>
           <div class="entry-item">
@@ -987,6 +925,27 @@
     </ul>
   </div>
 </footer>
+
+<script>
+  function showSection(sectionId) {
+    // Hide all sections
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => section.classList.remove('active'));
+    
+    // Remove active class from all nav links
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => link.classList.remove('active'));
+    
+    // Show the selected section
+    document.getElementById(sectionId).classList.add('active');
+    
+    // Add active class to the clicked nav link
+    event.target.classList.add('active');
+    
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+</script>
 
 </body>
 </html>
