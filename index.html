@@ -49,6 +49,7 @@
     align-items: center;
     justify-content: space-between;
     height: 3.25rem;
+    flex-wrap: wrap;
   }
   .nav-name {
     font-family: var(--serif);
@@ -61,11 +62,12 @@
   }
   .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: 1.5rem;
     list-style: none;
+    flex-wrap: wrap;
   }
   .nav-links a {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -164,6 +166,27 @@
     transition: color 0.2s;
   }
   .hero-contact a:hover { color: var(--accent); }
+  .hero-degrees {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .degree-item {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .degree-item .degree-name {
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .degree-item .degree-inst {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
   .hero-research {
     font-family: var(--serif);
     font-size: 1.175rem;
@@ -346,6 +369,44 @@
     margin-top: 0.1rem;
   }
 
+  /* ── EDUCATION ── */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .edu-item {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-years {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 0.25rem;
+    line-height: 1.4;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .edu-inst {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.1rem;
+  }
+  .edu-gpa {
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
   /* ── AWARDS & SERVICE ── */
   .two-col {
     display: grid;
@@ -386,78 +447,6 @@
     font-size: 0.78rem;
     color: var(--accent);
   }
-
-  /* ── EDUCATION ── */
-  .edu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .edu-item {
-    padding: 1.4rem 0;
-    border-bottom: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 1.5rem;
-    align-items: start;
-  }
-  .edu-item:last-child { border-bottom: none; }
-  .edu-years {
-    font-size: 0.82rem;
-    color: var(--muted);
-    padding-top: 0.25rem;
-    line-height: 1.4;
-  }
-  .edu-degree {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 0.15rem;
-  }
-  .edu-inst {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 0.1rem;
-  }
-  .edu-gpa {
-    font-size: 0.8rem;
-    color: var(--accent);
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--rule);
-    padding: 2.5rem 0;
-    margin-top: 2rem;
-  }
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .footer-name {
-    font-family: var(--serif);
-    font-size: 1rem;
-    color: var(--muted);
-  }
-  .footer-links {
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
-  }
-  .footer-links a {
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-links a:hover { color: var(--accent); }
 
   /* ── MEMBERSHIP TAGS ── */
   .membership-list {
@@ -515,13 +504,48 @@
   }
   .social-link:hover { color: var(--ink); }
 
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 0;
+    margin-top: 2rem;
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     .hero-grid,
-    .research-grid,
     .teaching-grid,
     .two-col { grid-template-columns: 1fr; gap: 2rem; }
-    .nav-links { display: none; }
+    .research-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .nav-links { gap: 0.5rem; }
+    .nav-links a { font-size: 0.65rem; }
     .pub-item, .pres-item, .edu-item, .course-item, .entry-item {
       grid-template-columns: 3.5rem 1fr;
       gap: 1rem;
@@ -545,7 +569,9 @@
       <li><a onclick="showSection('research')">Research</a></li>
       <li><a onclick="showSection('publications')">Publications</a></li>
       <li><a onclick="showSection('teaching')">Teaching</a></li>
-      <li><a onclick="showSection('education')">CV</a></li>
+      <li><a onclick="showSection('education')">Education</a></li>
+      <li><a onclick="showSection('fellowships')">Fellowships &amp; Awards</a></li>
+      <li><a onclick="showSection('activities')">Other Academic Activities</a></li>
       <li><a href="mailto:satadru.bhattacharyya@uconn.edu">Contact</a></li>
     </ul>
   </div>
@@ -559,12 +585,26 @@
         <h1 class="hero-name">Satadru<br><em>Bhattacharyya</em></h1>
         <p class="hero-title">
           <strong>PhD Student in Sociology</strong><br>
-          University of Connecticut, Storrs &nbsp;·&nbsp; MS in Quantitative Economics
+          University of Connecticut, Storrs
         </p>
         <div class="hero-contact">
           <a href="mailto:satadru.bhattacharyya@uconn.edu">satadru.bhattacharyya@uconn.edu</a>
           <a href="#">MAN 305, Manchester Hall, 344 Mansfield Rd, Unit 1068</a>
           <a href="#">Storrs, Connecticut 06269-1068, University of Connecticut</a>
+        </div>
+        <div class="hero-degrees">
+          <div class="degree-item">
+            <span class="degree-name">MS in Quantitative Economics</span><br>
+            <span class="degree-inst">University of Connecticut (2022–2025)</span>
+          </div>
+          <div class="degree-item">
+            <span class="degree-name">MA in Economics</span><br>
+            <span class="degree-inst">Ambedkar University Delhi (2019–2021)</span>
+          </div>
+          <div class="degree-item">
+            <span class="degree-name">BA in Economics</span><br>
+            <span class="degree-inst">Jadavpur University (2016–2019)</span>
+          </div>
         </div>
         <div class="social-links">
           <a href="https://scholar.google.com/citations?user=XlJJnDUAAAAJ&hl=en" target="_blank" class="social-link">Google Scholar</a>
@@ -653,6 +693,101 @@
           <div class="pub-type">Article (with Chakrabarty, A.)</div>
           <p class="pub-title">"The Dying Indian Welfare State: The Story of Unkept Promises."</p>
           <p class="pub-venue"><em>Analyst Centre</em>, August 11.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top: 4rem;"><span>Conference Presentations</span></div>
+    <div class="pres-list">
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">European Society of Health and Medical Sociology Conference</p>
+          <p class="pres-venue">Hamburg, Germany (in person) — Upcoming</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Slovenian Social Science Conference</p>
+          <p class="pres-venue">Ljubljana, Slovenia (virtual) — Upcoming</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Roundtable Presider, Environmental Sociology</p>
+          <p class="pres-venue">American Sociological Association Annual Conference, New York City, NY</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">"Who Reports Good Health in India: A Study of Caste, Gender, and Health Outcomes."</p>
+          <p class="pres-venue">Eastern Sociological Society Conference, Washington, DC</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">"Lessons in Loyalty: Rescripting India's National Identity Through Curriculum."</p>
+          <p class="pres-venue">Global Futures of Higher Education Conference, Schnitzer School, University of Oregon, Eugene, OR</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Participant, Women and Gender Studies Caucus</p>
+          <p class="pres-venue">Northeast Modern Languages Association Annual Conference, Pittsburgh, PA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">"Seeds of Change: South Asian Ecology and Vandana Shiva's Legacy."</p>
+          <p class="pres-venue">International Sociological Association Conference, Rabat, Morocco</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">"Students, Teachers, and Everything In-Between: Reflecting and Reimagining the Role of Teaching Assistants in the Sociology Classroom."</p>
+          <p class="pres-venue">Eastern Sociological Society Conference, Boston, MA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">Panel Presider, Environmental Sociology; presented on South Asian Ecology and Vandana Shiva's work</p>
+          <p class="pres-venue">Eastern Sociological Society Annual Conference, Boston, MA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2021</div>
+        <div>
+          <p class="pres-title">"Migration in South Asia: A Political and Economic Dilemma."</p>
+          <p class="pres-venue">International Political Science Congress, Lisbon (virtual). International Political Science Association</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2021</div>
+        <div>
+          <p class="pres-title">"Environmental Refugees and Environmental Migration in South Asia: A New Perspective."</p>
+          <p class="pres-venue">Southeastern World History Association Conference (virtual)</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2019</div>
+        <div>
+          <p class="pres-title">"Migration in South Asia: An Economic Dilemma?"</p>
+          <p class="pres-venue">South Asian Economics Students Meet, Colombo, Sri Lanka. University of Colombo / World Bank</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2018</div>
+        <div>
+          <p class="pres-title">"Goods and Services Tax and Its Impact on the Indian Economy."</p>
+          <p class="pres-venue">Arthatantra: The Presidency University Economics Summit, Kolkata, India</p>
         </div>
       </div>
     </div>
@@ -748,7 +883,7 @@
   </div>
 </section>
 
-<!-- EDUCATION & CV -->
+<!-- EDUCATION -->
 <section id="education">
   <div class="container">
     <div class="section-label"><span>Education</span></div>
@@ -786,97 +921,105 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="section-label" style="margin-top: 4rem;"><span>Awards &amp; Service</span></div>
-    <div class="two-col">
-      <div class="col-block">
-        <h3>Grants, Fellowships &amp; Awards</h3>
-        <div class="entry-list">
-          <div class="entry-item">
-            <div class="entry-year">2026</div>
-            <div>
-              <div class="entry-text">Research Fellowship, University of Connecticut</div>
-              <div class="entry-amount">$1,500</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2026</div>
-            <div>
-              <div class="entry-text">Student First Award, University of Connecticut</div>
-              <div class="entry-amount">$800</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2026</div>
-            <div>
-              <div class="entry-text">Travel Award, Global Futures of Higher Education Conference, U. of Oregon</div>
-              <div class="entry-amount">$500</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2026</div>
-            <div>
-              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
-              <div class="entry-amount">$250</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2025</div>
-            <div>
-              <div class="entry-text">Graduate Student Emergency Fellowship, UConn Graduate School</div>
-              <div class="entry-amount">$1,500</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2025</div>
-            <div>
-              <div class="entry-text">Graduate Travel Grant, University of Connecticut</div>
-              <div class="entry-amount">$750</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2025</div>
-            <div>
-              <div class="entry-text">Inducted, Alpha Kappa Delta: International Sociology Honor Society</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2025</div>
-            <div>
-              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
-              <div class="entry-amount">$250</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2024</div>
-            <div>
-              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
-              <div class="entry-amount">$250</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2022–23</div>
-            <div>
-              <div class="entry-text">Timothy A. and Beverly C. Holt Economics Fellowship</div>
-              <div class="entry-amount">$1,100</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2022–23</div>
-            <div>
-              <div class="entry-text">Pre-doctoral Fellowship, Dept. of Economics, UConn</div>
-              <div class="entry-amount">$4,000</div>
-            </div>
-          </div>
-          <div class="entry-item">
-            <div class="entry-year">2017</div>
-            <div>
-              <div class="entry-text">Winner, National Youth Parliament, Ministry of Home Affairs, Government of India</div>
-            </div>
-          </div>
+<!-- FELLOWSHIPS & AWARDS -->
+<section id="fellowships">
+  <div class="container">
+    <div class="section-label"><span>Fellowships &amp; Awards</span></div>
+    <div class="entry-list">
+      <div class="entry-item">
+        <div class="entry-year">2026</div>
+        <div>
+          <div class="entry-text">Research Fellowship, University of Connecticut</div>
+          <div class="entry-amount">$1,500</div>
         </div>
       </div>
+      <div class="entry-item">
+        <div class="entry-year">2026</div>
+        <div>
+          <div class="entry-text">Student First Award, University of Connecticut</div>
+          <div class="entry-amount">$800</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2026</div>
+        <div>
+          <div class="entry-text">Travel Award, Global Futures of Higher Education Conference, U. of Oregon</div>
+          <div class="entry-amount">$500</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2026</div>
+        <div>
+          <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+          <div class="entry-amount">$250</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2025</div>
+        <div>
+          <div class="entry-text">Graduate Student Emergency Fellowship, UConn Graduate School</div>
+          <div class="entry-amount">$1,500</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2025</div>
+        <div>
+          <div class="entry-text">Graduate Travel Grant, University of Connecticut</div>
+          <div class="entry-amount">$750</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2025</div>
+        <div>
+          <div class="entry-text">Inducted, Alpha Kappa Delta: International Sociology Honor Society</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2025</div>
+        <div>
+          <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+          <div class="entry-amount">$250</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2024</div>
+        <div>
+          <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+          <div class="entry-amount">$250</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2022–23</div>
+        <div>
+          <div class="entry-text">Timothy A. and Beverly C. Holt Economics Fellowship</div>
+          <div class="entry-amount">$1,100</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2022–23</div>
+        <div>
+          <div class="entry-text">Pre-doctoral Fellowship, Dept. of Economics, UConn</div>
+          <div class="entry-amount">$4,000</div>
+        </div>
+      </div>
+      <div class="entry-item">
+        <div class="entry-year">2017</div>
+        <div>
+          <div class="entry-text">Winner, National Youth Parliament, Ministry of Home Affairs, Government of India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- OTHER ACADEMIC ACTIVITIES -->
+<section id="activities">
+  <div class="container">
+    <div class="section-label"><span>Other Academic Activities</span></div>
+    <div class="two-col">
       <div class="col-block">
         <h3>Service</h3>
         <div class="entry-list">
@@ -902,8 +1045,10 @@
           <div class="membership-item">Northeast Modern Languages Association (since 2025)</div>
           <div class="membership-item">Alpha Kappa Delta: International Sociology Honor Society (inducted 2025)</div>
         </div>
+      </div>
 
-        <h3 style="margin-top:2.5rem;">Certifications</h3>
+      <div class="col-block">
+        <h3>Certifications</h3>
         <div class="entry-list">
           <div class="entry-item">
             <div class="entry-year">Dec 2019</div>
@@ -940,7 +1085,9 @@
     document.getElementById(sectionId).classList.add('active');
     
     // Add active class to the clicked nav link
-    event.target.classList.add('active');
+    if (event && event.target) {
+      event.target.classList.add('active');
+    }
     
     // Scroll to top
     window.scrollTo(0, 0);
