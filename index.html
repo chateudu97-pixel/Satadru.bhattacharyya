@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satadru Bhattacharyya — Sociologist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1B2440;
+    --bg:       #F7F5F0;
+    --accent:   #B85C38;
+    --muted:    #7A6B5E;
+    --rule:     #DDD8D0;
+    --card:     #EFECE6;
+    --white:    #FFFFFF;
+    --serif:    'Crimson Pro', Georgia, serif;
+    --sans:     'Inter', system-ui, sans-serif;
+    --max:      72rem;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.25rem;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  section:first-of-type { border-top: none; }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .section-label span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    border-top: none;
+    padding: 6rem 0 5rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: end;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+  .hero-title strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .hero-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .hero-contact a {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-contact a:hover { color: var(--accent); }
+  .hero-research {
+    font-family: var(--serif);
+    font-size: 1.175rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding-left: 1.5rem;
+  }
+  .hero-research + .hero-research { margin-top: 1.25rem; }
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .kw {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    color: var(--muted);
+    background: transparent;
+  }
+
+  /* ── RESEARCH ── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .research-card {
+    background: var(--card);
+    border-radius: 4px;
+    padding: 1.75rem;
+  }
+  .research-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .research-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .research-card .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .pub-item {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-year {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    padding-top: 0.2rem;
+  }
+  .pub-type {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 0.2rem;
+  }
+  .pub-venue {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── PRESENTATIONS ── */
+  .pres-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .pres-item {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .pres-item:last-child { border-bottom: none; }
+  .pres-year {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-top: 0.15rem;
+  }
+  .pres-year.upcoming { color: var(--accent); }
+  .pres-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 0.15rem;
+  }
+  .pres-venue {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ── TEACHING ── */
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+  }
+  .teaching-group h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .course-item {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .course-item:last-child { border-bottom: none; }
+  .course-term {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    padding-top: 0.1rem;
+  }
+  .course-name {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .course-role {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  /* ── AWARDS & SERVICE ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+  }
+  .col-block h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .entry-item {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1rem;
+  }
+  .entry-item:last-child { border-bottom: none; }
+  .entry-year {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-top: 0.1rem;
+  }
+  .entry-text {
+    font-size: 0.875rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .entry-amount {
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .edu-item {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-years {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 0.25rem;
+    line-height: 1.4;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .edu-inst {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.1rem;
+  }
+  .edu-gpa {
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 0;
+    margin-top: 2rem;
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── MEMBERSHIP TAGS ── */
+  .membership-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .membership-item {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .membership-item::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ── READING GROUP CALLOUT ── */
+  .callout {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 1.25rem 1.5rem;
+    margin-top: 2rem;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .callout strong {
+    font-weight: 600;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-grid,
+    .research-grid,
+    .teaching-grid,
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .pub-item, .pres-item, .edu-item, .course-item, .entry-item {
+      grid-template-columns: 3.5rem 1fr;
+      gap: 1rem;
+    }
+    section { padding: 3.5rem 0; }
+    #hero { padding: 3.5rem 0 3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-name">Satadru Bhattacharyya</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#education">CV</a></li>
+      <li><a href="mailto:satadru.bhattacharyya@uconn.edu">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-name">Satadru<br><em>Bhattacharyya</em></h1>
+        <p class="hero-title">
+          <strong>PhD Student in Sociology</strong><br>
+          University of Connecticut, Storrs &nbsp;·&nbsp; MA in Quantitative Economics
+        </p>
+        <div class="hero-contact">
+          <a href="mailto:satadru.bhattacharyya@uconn.edu">satadru.bhattacharyya@uconn.edu</a>
+          <a href="#">Department of Sociology, UConn</a>
+          <a href="#">Willimantic, CT 06226</a>
+        </div>
+      </div>
+      <div>
+        <p class="hero-research">
+          I work at the intersection of <strong>Gender, Health, Migration,</strong> and <strong>Critical Caste Studies</strong>, predominantly in the South Asian context.
+        </p>
+        <p class="hero-research" style="margin-top:1.25rem;">
+          My current research examines healthcare delivery and caste identity in India, and how environmental migration affects women asymmetrically in South Asia.
+        </p>
+        <div class="keywords">
+          <span class="kw">Caste</span>
+          <span class="kw">Gender</span>
+          <span class="kw">Health</span>
+          <span class="kw">Migration</span>
+          <span class="kw">South Asia</span>
+          <span class="kw">India</span>
+          <span class="kw">Environmental Sociology</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-label"><span>Research</span></div>
+    <div class="research-grid">
+      <div class="research-card">
+        <span class="tag">Current Project</span>
+        <h3>Caste, Identity &amp; Healthcare Delivery in India</h3>
+        <p>Examining how caste identity shapes both the provision and experience of healthcare services in India. This work investigates the ways structural inequalities inscribed by caste produce differential health outcomes and access to medical institutions.</p>
+      </div>
+      <div class="research-card">
+        <span class="tag">Current Project</span>
+        <h3>Environmental Migration &amp; Gender Asymmetry in South Asia</h3>
+        <p>Investigating how environmental displacement and climate-driven migration affect women disproportionately across South Asia. This research draws on feminist political ecology to understand the gendered dimensions of ecological crisis and forced mobility.</p>
+      </div>
+      <div class="research-card">
+        <span class="tag">Broader Interests</span>
+        <h3>Critical Caste Studies</h3>
+        <p>Engaging with Dalit epistemology, Ambedkarite thought, and critical caste theory to analyse how caste organises social life, labour, and the body in contemporary India and the South Asian diaspora.</p>
+      </div>
+      <div class="research-card">
+        <span class="tag">Broader Interests</span>
+        <h3>South Asian Political Ecology</h3>
+        <p>Drawing on the work of Vandana Shiva and related traditions, examining the entanglement of ecology, knowledge production, and political economy in South Asia — including questions of seed sovereignty, agrarian change, and environmental justice.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Dalit Studies Reading Group at UConn</strong> — I organise a reading group dedicated to Dalit Studies that meets every fall semester at the University of Connecticut. The group brings together graduate students and faculty to engage with Ambedkarite scholarship, Dalit literature, and critical caste theory.
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-label"><span>Publications</span></div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <div class="pub-type">Book Chapter</div>
+          <p class="pub-title">"Seeds of Change: South Asian Ecology and Vandana Shiva's Legacy."</p>
+          <p class="pub-venue">In <em>Theory Reimagined: Voices of Sociologists from Around the World</em>. Front Page Publications.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2021</div>
+        <div>
+          <div class="pub-type">Article</div>
+          <p class="pub-title">"Is Privatisation of Banks a Solution to Its Malaise?"</p>
+          <p class="pub-venue"><em>Coeus Research Group</em>, March 19.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-type">Article (with Chakrabarty, A.)</div>
+          <p class="pub-title">"The Dying Indian Welfare State: The Story of Unkept Promises."</p>
+          <p class="pub-venue"><em>Analyst Centre</em>, August 11.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section id="presentations">
+  <div class="container">
+    <div class="section-label"><span>Conference Presentations</span></div>
+    <div class="pres-list">
+
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">European Society of Health and Medical Sociology Conference</p>
+          <p class="pres-venue">Hamburg, Germany (in person) — Upcoming</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Slovenian Social Science Conference</p>
+          <p class="pres-venue">Ljubljana, Slovenia (virtual) — Upcoming</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Roundtable Presider, Environmental Sociology</p>
+          <p class="pres-venue">American Sociological Association Annual Conference, New York City, NY</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">"Who Reports Good Health in India: A Study of Caste, Gender, and Health Outcomes."</p>
+          <p class="pres-venue">Eastern Sociological Society Conference, Washington, DC</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">"Lessons in Loyalty: Rescripting India's National Identity Through Curriculum."</p>
+          <p class="pres-venue">Global Futures of Higher Education Conference, Schnitzer School, University of Oregon, Eugene, OR</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year upcoming">2026</div>
+        <div>
+          <p class="pres-title">Participant, Women and Gender Studies Caucus</p>
+          <p class="pres-venue">Northeast Modern Languages Association Annual Conference, Pittsburgh, PA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">"Seeds of Change: South Asian Ecology and Vandana Shiva's Legacy."</p>
+          <p class="pres-venue">International Sociological Association Conference, Rabat, Morocco</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">"Students, Teachers, and Everything In-Between: Reflecting and Reimagining the Role of Teaching Assistants in the Sociology Classroom."</p>
+          <p class="pres-venue">Eastern Sociological Society Conference, Boston, MA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <p class="pres-title">Panel Presider, Environmental Sociology; presented on South Asian Ecology and Vandana Shiva's work</p>
+          <p class="pres-venue">Eastern Sociological Society Annual Conference, Boston, MA</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2021</div>
+        <div>
+          <p class="pres-title">"Migration in South Asia: A Political and Economic Dilemma."</p>
+          <p class="pres-venue">International Political Science Congress, Lisbon (virtual). International Political Science Association</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2021</div>
+        <div>
+          <p class="pres-title">"Environmental Refugees and Environmental Migration in South Asia: A New Perspective."</p>
+          <p class="pres-venue">Southeastern World History Association Conference (virtual)</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2019</div>
+        <div>
+          <p class="pres-title">"Migration in South Asia: An Economic Dilemma?"</p>
+          <p class="pres-venue">South Asian Economics Students Meet, Colombo, Sri Lanka. University of Colombo / World Bank</p>
+        </div>
+      </div>
+      <div class="pres-item">
+        <div class="pres-year">2018</div>
+        <div>
+          <p class="pres-title">"Goods and Services Tax and Its Impact on the Indian Economy."</p>
+          <p class="pres-venue">Arthatantra: The Presidency University Economics Summit, Kolkata, India</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="container">
+    <div class="section-label"><span>Teaching</span></div>
+    <div class="teaching-grid">
+      <div class="teaching-group">
+        <h3>Sociology</h3>
+        <div class="course-list">
+          <div class="course-item">
+            <div class="course-term">Fall 2026</div>
+            <div>
+              <div class="course-name">SOCI 1001 Introduction to Sociology</div>
+              <div class="course-role">Instructor of Record</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Summer 2026</div>
+            <div>
+              <div class="course-name">SOCI 1001 Introduction to Sociology</div>
+              <div class="course-role">Graduate Special Lecturer · Center for Access and Postsecondary Success, Summer Bridge Program</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Spring 2026</div>
+            <div>
+              <div class="course-name">SOCI 3211Q Quantitative Research Methods</div>
+              <div class="course-role">Teaching Assistant (Labs)</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Fall 2025</div>
+            <div>
+              <div class="course-name">SOCI 1001 Introduction to Sociology</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Spring 2025</div>
+            <div>
+              <div class="course-name">SOCI 3251</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Fall 2024</div>
+            <div>
+              <div class="course-name">SOCI 3201 Research Methods in Social Science</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teaching-group">
+        <h3>Economics</h3>
+        <div class="course-list">
+          <div class="course-item">
+            <div class="course-term">Spring 2024</div>
+            <div>
+              <div class="course-name">ECON 1201 Microeconomics</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Fall 2023</div>
+            <div>
+              <div class="course-name">ECON 1201 Microeconomics</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Spring 2023</div>
+            <div>
+              <div class="course-name">ECON 1201 Macroeconomics</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="course-term">Fall 2022</div>
+            <div>
+              <div class="course-name">ECON 1201 Microeconomics</div>
+              <div class="course-role">Teaching Assistant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CV -->
+<section id="education">
+  <div class="container">
+    <div class="section-label"><span>Education</span></div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-years">2024 – Present</div>
+        <div>
+          <div class="edu-degree">MA &amp; PhD in Sociology</div>
+          <div class="edu-inst">Department of Sociology, University of Connecticut, Storrs, CT</div>
+          <div class="edu-gpa">CGPA: 3.9 / 4.00</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-years">2022 – 2025</div>
+        <div>
+          <div class="edu-degree">Master of Science in Quantitative Economics</div>
+          <div class="edu-inst">Department of Economics, University of Connecticut, Storrs, CT</div>
+          <div class="edu-gpa">CGPA: 3.4 / 4.00</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-years">2019 – 2021</div>
+        <div>
+          <div class="edu-degree">Master of Arts in Economics</div>
+          <div class="edu-inst">School of Liberal Studies, Ambedkar University Delhi, Delhi, India</div>
+          <div class="edu-gpa">CGPA: 7.75 (Grade: A)</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-years">2016 – 2019</div>
+        <div>
+          <div class="edu-degree">Bachelor of Arts in Economics</div>
+          <div class="edu-inst">Jadavpur University, Kolkata, India</div>
+          <div class="edu-gpa">CGPA: 7.76 (Grade: B+)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS & SERVICE -->
+<section id="awards">
+  <div class="container">
+    <div class="section-label"><span>Awards &amp; Service</span></div>
+    <div class="two-col">
+      <div class="col-block">
+        <h3>Grants, Fellowships &amp; Awards</h3>
+        <div class="entry-list">
+          <div class="entry-item">
+            <div class="entry-year">2026</div>
+            <div>
+              <div class="entry-text">Research Fellowship, University of Connecticut</div>
+              <div class="entry-amount">$1,500</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2026</div>
+            <div>
+              <div class="entry-text">Student First Award, University of Connecticut</div>
+              <div class="entry-amount">$800</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2026</div>
+            <div>
+              <div class="entry-text">Travel Award, Global Futures of Higher Education Conference, U. of Oregon</div>
+              <div class="entry-amount">$500</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2025</div>
+            <div>
+              <div class="entry-text">Graduate Student Emergency Fellowship, UConn Graduate School</div>
+              <div class="entry-amount">$1,500</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2025</div>
+            <div>
+              <div class="entry-text">Graduate Travel Grant, University of Connecticut</div>
+              <div class="entry-amount">$750</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2025</div>
+            <div>
+              <div class="entry-text">Inducted, Alpha Kappa Delta: International Sociology Honor Society</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2024–25</div>
+            <div>
+              <div class="entry-text">Department of Sociology Travel Award, University of Connecticut</div>
+              <div class="entry-amount">$250 each</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2022–23</div>
+            <div>
+              <div class="entry-text">Timothy A. and Beverly C. Holt Economics Fellowship</div>
+              <div class="entry-amount">$1,100</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2022–23</div>
+            <div>
+              <div class="entry-text">Pre-doctoral Fellowship, Dept. of Economics, UConn</div>
+              <div class="entry-amount">$4,000</div>
+            </div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2017</div>
+            <div>
+              <div class="entry-text">Winner, National Youth Parliament, Ministry of Home Affairs, Government of India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-block">
+        <h3>Service</h3>
+        <div class="entry-list">
+          <div class="entry-item">
+            <div class="entry-year">2025–26</div>
+            <div class="entry-text">Finance Officer, Graduate Committee, Department of Sociology, UConn</div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2024–25</div>
+            <div class="entry-text">Member, Graduate Program Committee and Welcome &amp; Orientation Committee, Department of Sociology, UConn</div>
+          </div>
+          <div class="entry-item">
+            <div class="entry-year">2023–24</div>
+            <div class="entry-text">Senator, Graduate Student Senate (representing Dept. of Economics), UConn</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem;">Professional Memberships</h3>
+        <div class="membership-list">
+          <div class="membership-item">American Sociological Association (since 2024)</div>
+          <div class="membership-item">International Sociological Association (since 2025)</div>
+          <div class="membership-item">Eastern Sociological Society (since 2025)</div>
+          <div class="membership-item">Northeast Modern Languages Association (since 2025)</div>
+          <div class="membership-item">Alpha Kappa Delta: International Sociology Honor Society (inducted 2025)</div>
+        </div>
+
+        <h3 style="margin-top:2.5rem;">Certifications</h3>
+        <div class="entry-list">
+          <div class="entry-item">
+            <div class="entry-year">Dec 2019</div>
+            <div class="entry-text">UGC-NET (University Grants Commission National Eligibility Test) — Qualified for Assistant Professorship and/or Junior Research Fellowship, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-name">Satadru Bhattacharyya · University of Connecticut</span>
+    <ul class="footer-links">
+      <li><a href="mailto:satadru.bhattacharyya@uconn.edu">Email</a></li>
+      <li><a href="#">Department of Sociology</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
